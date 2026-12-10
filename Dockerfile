@@ -1,13 +1,28 @@
-FROM maven:3.8.6-eclipse-temurin-11-alpine
+# Stage 1: Build with Maven + Java 11
+FROM maven:3.8.6-eclipse-temurin-11-alpine AS builder
 
-WORKDIR /application
+WORKDIR /build
 
+# Copy POM first for better layer caching
+COPY pom.xml ./
+RUN mvn -B -q dependency:go-offline || true
+
+# Copy source and build fat JAR
 COPY src ./src
-COPY pom.xml ./pom.xml
+RUN mvn -B -q -DskipTests clean package
 
-RUN mvn clean package
+# Stage 2: Minimal JRE 11 runtime image
+FROM eclipse-temurin:11-jre-alpine
 
-WORKDIR /
+WORKDIR /app
 
-CMD java -jar /application/target/*.jar
+RUN addgroup -S app && adduser -S app -G app
+COPY --from=builder /build/target/*.jar /app/app.jar
+RUN chown -R app:app /app
+
+USER app
+
+EXPOSE 8000
+
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]
 
