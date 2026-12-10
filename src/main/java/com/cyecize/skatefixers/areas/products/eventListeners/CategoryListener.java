@@ -2,7 +2,7 @@ package com.cyecize.skatefixers.areas.products.eventListeners;
 
 import com.cyecize.skatefixers.areas.products.services.BaseProductService;
 import org.springframework.beans.factory.annotation.Autowired;
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
 
 

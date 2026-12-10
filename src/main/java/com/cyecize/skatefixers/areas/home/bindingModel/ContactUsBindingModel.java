@@ -2,8 +2,8 @@ package com.cyecize.skatefixers.areas.home.bindingModel;
 
 import com.cyecize.skatefixers.areas.language.languagePacks.Dictionary;
 
-import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 
 public class ContactUsBindingModel {
 

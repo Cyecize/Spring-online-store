@@ -1,6 +1,6 @@
 package com.cyecize.skatefixers.areas.products.entities;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "product_images")

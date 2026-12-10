@@ -4,8 +4,8 @@ import com.cyecize.skatefixers.areas.products.services.BaseProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 @Component
 public class ValidProductIdValidator implements ConstraintValidator<ValidProductId, Long> {

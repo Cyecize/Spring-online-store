@@ -2,19 +2,21 @@ package com.cyecize.skatefixers.config;
 
 import com.cyecize.skatefixers.areas.users.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 
 
 @Configuration
 @EnableWebSecurity
-@EnableGlobalMethodSecurity(prePostEnabled = true)
-public class WebMvcSecurityConfiguration extends WebSecurityConfigurerAdapter {
+@EnableMethodSecurity
+public class WebMvcSecurityConfiguration {
 
     private final UserService userService;
 
@@ -23,38 +25,34 @@ public class WebMvcSecurityConfiguration extends WebSecurityConfigurerAdapter {
         this.userService = userService;
     }
 
-    @Override
-    protected void configure(HttpSecurity http) throws Exception {
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .cors().disable()
-                .csrf().csrfTokenRepository(csrfTokenRepository())
-                .and()
-                // .csrf().disable()
-                //.authorizeRequests()
-                //.antMatchers("/register", "/login", "/styles/**", "/files/**").permitAll()
-                //.antMatchers("/admin/**").hasAuthority("ADMIN")
-                //.anyRequest().authenticated()
-                //.and()
-                    .formLogin()
-                    .loginPage("/login")
-                    .usernameParameter("username").passwordParameter("password")
-                    .defaultSuccessUrl("/home")
-                .and()
-                    .logout()
-                    .logoutUrl("/logout")
-                    .logoutSuccessUrl("/")
-                .and()
-                    .rememberMe()
-                    .rememberMeParameter("rememberMe")
-                    .key("theQuickBrownFoxJumpsOverEmLazyGods")
-                    .rememberMeCookieName("rememberMe")
-                    .tokenValiditySeconds(7200)
-                    .userDetailsService(this.userService)
-                .and()
-                    .exceptionHandling()
-                    .accessDeniedPage("/unauthorized")
-                .and();
+                .cors(AbstractHttpConfigurer::disable)
+                .csrf(csrf -> csrf.csrfTokenRepository(csrfTokenRepository()))
+                .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .usernameParameter("username")
+                        .passwordParameter("password")
+                        .defaultSuccessUrl("/home")
+                )
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/")
+                )
+                .rememberMe(remember -> remember
+                        .rememberMeParameter("rememberMe")
+                        .key("theQuickBrownFoxJumpsOverEmLazyGods")
+                        .rememberMeCookieName("rememberMe")
+                        .tokenValiditySeconds(7200)
+                        .userDetailsService(this.userService)
+                )
+                .exceptionHandling(ex -> ex
+                        .accessDeniedPage("/unauthorized")
+                );
 
+        return http.build();
     }
 
     private CsrfTokenRepository csrfTokenRepository() {

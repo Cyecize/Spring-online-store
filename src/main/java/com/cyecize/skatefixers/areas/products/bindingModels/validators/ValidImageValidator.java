@@ -3,8 +3,8 @@ package com.cyecize.skatefixers.areas.products.bindingModels.validators;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 @Component
 public class ValidImageValidator implements ConstraintValidator<ValidImage, MultipartFile> {

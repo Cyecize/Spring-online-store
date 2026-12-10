@@ -4,7 +4,7 @@ import com.cyecize.skatefixers.areas.orders.enums.OrderStatus;
 import com.cyecize.skatefixers.areas.users.entities.Address;
 import com.cyecize.skatefixers.areas.users.entities.User;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity

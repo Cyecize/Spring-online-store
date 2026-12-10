@@ -1,5 +1,5 @@
-# Stage 1: Build with Maven + Java 11
-FROM maven:3.8.6-eclipse-temurin-11-alpine AS builder
+# Stage 1: Build with Maven + Java 25
+FROM maven:3.9.12-eclipse-temurin-25-alpine AS builder
 
 WORKDIR /build
 
@@ -11,8 +11,8 @@ RUN mvn -B -q dependency:go-offline || true
 COPY src ./src
 RUN mvn -B -q -DskipTests clean package
 
-# Stage 2: Minimal JRE 11 runtime image
-FROM eclipse-temurin:11-jre-alpine
+# Stage 2: Minimal JRE 25 runtime image
+FROM eclipse-temurin:25-jre-alpine
 
 WORKDIR /app
 

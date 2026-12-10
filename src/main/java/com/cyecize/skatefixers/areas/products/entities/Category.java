@@ -3,7 +3,7 @@ package com.cyecize.skatefixers.areas.products.entities;
 
 import com.cyecize.skatefixers.areas.products.eventListeners.CategoryListener;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;

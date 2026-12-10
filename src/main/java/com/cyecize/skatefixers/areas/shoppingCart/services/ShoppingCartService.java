@@ -4,7 +4,7 @@ import com.cyecize.skatefixers.areas.products.entities.BaseProduct;
 import com.cyecize.skatefixers.areas.shoppingCart.viewModels.ShoppingCartItem;
 import com.cyecize.skatefixers.areas.users.entities.User;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
 
 public interface ShoppingCartService {

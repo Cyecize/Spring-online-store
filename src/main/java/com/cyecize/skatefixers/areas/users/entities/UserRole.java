@@ -3,7 +3,7 @@ package com.cyecize.skatefixers.areas.users.entities;
 import com.cyecize.skatefixers.areas.users.enums.UserRoleType;
 import org.springframework.security.core.GrantedAuthority;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "roles")

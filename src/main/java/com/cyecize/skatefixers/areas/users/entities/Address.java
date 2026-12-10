@@ -2,7 +2,7 @@ package com.cyecize.skatefixers.areas.users.entities;
 
 import com.cyecize.skatefixers.areas.users.entities.User;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "addresses")

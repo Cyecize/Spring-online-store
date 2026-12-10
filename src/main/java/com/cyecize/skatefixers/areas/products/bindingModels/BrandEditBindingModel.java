@@ -3,8 +3,8 @@ package com.cyecize.skatefixers.areas.products.bindingModels;
 import com.cyecize.skatefixers.areas.products.bindingModels.validators.UniqueBrandName;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 
 public class BrandEditBindingModel {
     @NotNull(message = "fieldCannotBeEmpty")

@@ -1,6 +1,6 @@
 package com.cyecize.skatefixers.areas.home.entities;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "banners")

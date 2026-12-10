@@ -2,7 +2,7 @@ package com.cyecize.skatefixers.areas.shoppingCart.entities;
 
 import com.cyecize.skatefixers.areas.users.entities.User;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "shopping_carts")

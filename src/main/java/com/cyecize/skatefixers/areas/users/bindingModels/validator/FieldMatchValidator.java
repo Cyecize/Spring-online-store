@@ -2,8 +2,8 @@ package com.cyecize.skatefixers.areas.users.bindingModels.validator;
 
 
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 import java.lang.reflect.Field;
 
 public class FieldMatchValidator implements ConstraintValidator<FieldMatch, Object> {

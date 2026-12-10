@@ -2,7 +2,7 @@ package com.cyecize.skatefixers.areas.products.entities;
 
 import com.cyecize.skatefixers.areas.googleDrive.util.ImageIdExtractor;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

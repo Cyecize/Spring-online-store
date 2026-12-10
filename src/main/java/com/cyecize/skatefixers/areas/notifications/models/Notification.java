@@ -2,7 +2,7 @@ package com.cyecize.skatefixers.areas.notifications.models;
 
 import com.cyecize.skatefixers.areas.users.entities.User;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
