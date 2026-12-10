@@ -1,11 +1,17 @@
 package com.cyecize.skatefixers.web;
 
 import com.cyecize.skatefixers.BaseIt;
+import org.jtwig.JtwigModel;
+import org.jtwig.JtwigTemplate;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -36,5 +42,14 @@ public class TwigRenderingIntegrationTests extends BaseIt {
         mockMvc.perform(get("/about")).andExpect(status().isOk());
         mockMvc.perform(get("/contacts")).andExpect(status().isOk());
         mockMvc.perform(get("/register")).andExpect(status().isOk());
+    }
+
+    @Test
+    public void jtwigShouldFormatLocalDateTimeOnJava25() {
+        JtwigTemplate template = JtwigTemplate.inlineTemplate("{{ dt.format(fmt) }}");
+        JtwigModel model = JtwigModel.newModel()
+                .with("dt", LocalDateTime.of(2026, 12, 10, 22, 30))
+                .with("fmt", DateTimeFormatter.ofPattern("dd-MMM-yyyy HH:mm"));
+        assertEquals("10-Dec-2026 22:30", template.render(model));
     }
 }
