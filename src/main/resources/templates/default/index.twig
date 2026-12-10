@@ -23,25 +23,27 @@
                         {% embed '../partials/sidebar/categories.html.twig' with {'title':dict.categories, 'categories':informer.getCategoriesToDisplay } %} {% endembed %}
                         {% embed '../partials/sidebar/products.html.twig' with {'products':informer.getNewProducts, 'title':dict.newProducts} %} {% endembed %}
                         <div class="sidebar-item">
-                            <p class="font-15em">Dev_info</p>
-                            <div>
-                                <p>{{ _csrf.parameterName }} {{ _csrf.token }} </p>
-                                <p>has role Admin: <span
-                                            style="background: rebeccapurple; color: yellowgreen;">{{ informer.hasRole('ROLE_ADMIN') }}</span>
-                                </p>
-                                <p>has role Worker: <span
-                                            style="background: rebeccapurple;color: yellowgreen;">{{ informer.hasRole('ROLE_WORKER') }}</span>
-                                </p>
-                                <p>has role user: <span
-                                            style="background: rebeccapurple;color: yellowgreen;">{{ informer.hasRole('ROLE_USER') }}</span>
-                                </p>
-                                {% if informer.user %}
-                                    <p> Hello, <strong>{{ informer.user.username }}</strong></p>
-                                {% endif %}
+                            {% if informer.user %}
+                                 <p class="font-15em">Dev_info</p>
+                                                            <div>
+                                                                <p>{{ _csrf.parameterName }} {{ _csrf.token }} </p>
+                                                                <p>has role Admin: <span
+                                                                            style="background: rebeccapurple; color: yellowgreen;">{{ informer.hasRole('ROLE_ADMIN') }}</span>
+                                                                </p>
+                                                                <p>has role Worker: <span
+                                                                            style="background: rebeccapurple;color: yellowgreen;">{{ informer.hasRole('ROLE_WORKER') }}</span>
+                                                                </p>
+                                                                <p>has role user: <span
+                                                                            style="background: rebeccapurple;color: yellowgreen;">{{ informer.hasRole('ROLE_USER') }}</span>
+                                                                </p>
+                                                                {% if informer.user %}
+                                                                    <p> Hello, <strong>{{ informer.user.username }}</strong></p>
+                                                                {% endif %}
 
-                                {#{{ date.format(util.simpleFormat()) }} <br>#}
-                                {#{{ dateOld|date("m/d/Y") }}#}
-                            </div>
+                                                                {#{{ date.format(util.simpleFormat()) }} <br>#}
+                                                                {#{{ dateOld|date("m/d/Y") }}#}
+                                                            </div>
+                            {% endif %}
                         </div>
                     {% endblock %}
                 {% endembed %}
